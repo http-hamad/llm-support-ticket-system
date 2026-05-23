@@ -142,3 +142,67 @@ def predict_all(
             result.append(_fallback(ticket_id, str(e)))
 
     return result
+
+
+def generate_summary(
+    entries: list[QueueEntry],
+    overrides: list[Override],
+    api_key: str,
+) -> str:
+    """Call DeepSeek to write queue_summary.md as a structured markdown report."""
+    client = OpenAI(api_key=api_key, base_url=BASE_URL)
+
+    # Build deterministic stats to ground the LLM
+    by_category: dict[str, int] = {}
+    by_priority: dict[str, int] = {}
+    by_queue: dict[str, int] = {}
+    for e in entries:
+        by_category[e.final_category] = by_category.get(e.final_category, 0) + 1
+        by_priority[e.final_priority] = by_priority.get(e.final_priority, 0) + 1
+        by_queue[e.final_route_to] = by_queue.get(e.final_route_to, 0) + 1
+
+    override_lines = (
+        [f"- {o.ticket_id}: {o.old_category}/{o.old_priority} -> {o.new_category}/{o.new_priority}" for o in overrides]
+        if overrides else ["- None"]
+    )
+
+    stats_block = json.dumps({
+        "total_tickets": len(entries),
+        "by_category": by_category,
+        "by_priority": by_priority,
+        "by_destination_queue": by_queue,
+        "overridden_tickets": [o.model_dump() for o in overrides],
+        "queue_entries": [e.model_dump() for e in entries],
+    }, indent=2)
+
+    system_prompt = (
+        "You are a support operations analyst. "
+        "Write a clear, professional queue summary report in Markdown. "
+        "Use the structured data provided — do not invent numbers. "
+        "Include: a title, an executive summary paragraph, breakdown tables or lists by category/priority/queue, "
+        "a section on human overrides, and a brief operational notes section flagging anything that needs attention "
+        "(e.g. escalated tickets, urgent items, overrides). "
+        "Output only the Markdown — no code fences, no preamble."
+    )
+    user_message = f"Queue data:\n{stats_block}\n\nOverride log:\n" + "\n".join(override_lines)
+    full_prompt = system_prompt + "\n\n" + user_message
+
+    response = client.chat.completions.create(
+        model=MODEL,
+        temperature=0.4,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
+        ],
+    )
+
+    llm_call_logger.log(
+        stage="FINAL_QUEUE_GENERATED",
+        provider=PROVIDER,
+        model=MODEL,
+        prompt=full_prompt,
+        input_artifacts=["final_queue.json", "review_overrides.json"],
+        output_artifact="queue_summary.md",
+    )
+
+    return response.choices[0].message.content or ""

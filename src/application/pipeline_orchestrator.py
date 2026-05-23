@@ -20,7 +20,7 @@ def run(api_key: str) -> None:
     normalized = normalize_tickets.execute(state, raw_tickets)
     predictions = predict_triage.execute(state, normalized, config, api_key)
     updated_predictions, overrides = human_review.execute(state, predictions, config)
-    entries = generate_final_queue.execute(state, updated_predictions, overrides)
+    entries = generate_final_queue.execute(state, updated_predictions, overrides, api_key)
 
     # Escalation runs as a sub-step between FINAL_QUEUE_GENERATED and VALIDATION_COMPLETE
     run_escalation.execute(updated_predictions)

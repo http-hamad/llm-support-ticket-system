@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ticket_id": "T-1007",
+    "old_category": "other",
+    "new_category": "billing_issue",
+    "old_priority": "high",
+    "new_priority": "low"
+  }
+]
