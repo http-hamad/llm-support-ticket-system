@@ -1,0 +1,32 @@
+[
+  {
+    "ticket_id": "T-1005",
+    "category": "other",
+    "priority": "normal",
+    "reason": "Customer is vague about the issue, mentioning possible charge or login problem but unsure. This does not fit clearly into a specific category.",
+    "suggested_reply": "Thank you for contacting us. To help you better, please provide more details about the issue you're experiencing. For example, are you seeing an unexpected charge or having trouble logging in? We'll assist you as soon as we have more information.",
+    "route_to": "manual_review_queue",
+    "confidence": 0.7,
+    "fallback_used": false
+  },
+  {
+    "ticket_id": "T-1006",
+    "category": "other",
+    "priority": "normal",
+    "reason": "Message is very vague with no specific details, making it hard to categorize. Requires manual review to clarify the issue.",
+    "suggested_reply": "We're sorry you're experiencing issues. Could you please provide more details about what is broken? For example, are you having trouble logging in, making transactions, or something else? We'll be happy to help once we understand the problem.",
+    "route_to": "manual_review_queue",
+    "confidence": 0.5,
+    "fallback_used": false
+  },
+  {
+    "ticket_id": "T-1007",
+    "category": "other",
+    "priority": "high",
+    "reason": "Customer reports multiple issues (fee, login, report download) that span different categories. Since it's unclear which is primary, manual review is needed to triage appropriately.",
+    "suggested_reply": "Thank you for reporting these issues. We will review your account to address the unexpected fee, login problem, and report download issue. Please allow us some time to investigate. We'll follow up with you shortly.",
+    "route_to": "manual_review_queue",
+    "confidence": 0.8,
+    "fallback_used": false
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "ticket_id": "T-1001",
+    "final_category": "billing_issue",
+    "final_priority": "high",
+    "final_route_to": "payments_queue",
+    "suggested_reply": "Thank you for reaching out. We apologize for the double charge. We will investigate and reverse the extra charge promptly. Please allow 3-5 business days for the refund to appear. If you have further questions, let us know.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1002",
+    "final_category": "account_access",
+    "final_priority": "urgent",
+    "final_route_to": "trust_and_access_queue",
+    "suggested_reply": "We understand the urgency. Please try clearing your app cache or using a different browser. If the issue persists, we can reset your password again. Contact us immediately if you need further assistance.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1003",
+    "final_category": "product_how_to",
+    "final_priority": "normal",
+    "final_route_to": "general_support_queue",
+    "suggested_reply": "You can export your transaction history by going to Account > Statements > Export. Select CSV format and the desired date range. If you need further help, please let us know.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1004",
+    "final_category": "bug_report",
+    "final_priority": "high",
+    "final_route_to": "technical_queue",
+    "suggested_reply": "We're sorry for the inconvenience. Please try reinstalling the app. If the crash continues, please provide your device model and OS version so we can investigate further.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1005",
+    "final_category": "other",
+    "final_priority": "normal",
+    "final_route_to": "manual_review_queue",
+    "suggested_reply": "Thank you for contacting us. To help you better, please provide more details about the issue you're experiencing. For example, are you seeing an unexpected charge or having trouble logging in? We'll assist you as soon as we have more information.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1006",
+    "final_category": "other",
+    "final_priority": "normal",
+    "final_route_to": "manual_review_queue",
+    "suggested_reply": "We're sorry you're experiencing issues. Could you please provide more details about what is broken? For example, are you having trouble logging in, making transactions, or something else? We'll be happy to help once we understand the problem.",
+    "was_overridden": false
+  },
+  {
+    "ticket_id": "T-1007",
+    "final_category": "other",
+    "final_priority": "high",
+    "final_route_to": "manual_review_queue",
+    "suggested_reply": "Thank you for reporting these issues. We will review your account to address the unexpected fee, login problem, and report download issue. Please allow us some time to investigate. We'll follow up with you shortly.",
+    "was_overridden": false
+  }
+]
